@@ -1,12 +1,12 @@
-# EduAssist — Education Assistance Management System
+# EduAssist — Sistem Informasi Bantuan Pendidikan
 
-EduAssist merupakan aplikasi berbasis web untuk membantu sekolah dalam mengelola pengajuan bantuan biaya pendidikan, verifikasi dokumen, penilaian awal, serta pencatatan hasil survei siswa secara terintegrasi.
+EduAssist merupakan aplikasi berbasis web untuk membantu sekolah mengelola pengajuan bantuan biaya pendidikan, verifikasi dokumen, penilaian awal, serta pencatatan hasil survei siswa secara terintegrasi.
 
-Aplikasi ini dikembangkan sebagai solusi Software Engineer Take Home Test.
+Aplikasi ini dikembangkan untuk memenuhi tugas seleksi Software Engineer (Take Home Test).
 
-## 1. Problem Understanding
+## 1. Pemahaman Permasalahan
 
-Proses pengajuan bantuan pendidikan yang dilakukan secara manual memiliki beberapa permasalahan:
+Proses pengajuan bantuan pendidikan secara manual memiliki beberapa permasalahan:
 
 - Pengumpulan data dan dokumen siswa belum terintegrasi.
 - Operator harus memasukkan data siswa secara manual ke Microsoft Excel.
@@ -15,47 +15,44 @@ Proses pengajuan bantuan pendidikan yang dilakukan secara manual memiliki bebera
 - Potensi inkonsistensi dalam menentukan prioritas siswa.
 - Sulit memantau perkembangan status pengajuan.
 
-Dengan jumlah siswa lebih dari 1.000 orang, diperlukan sistem yang dapat menyederhanakan proses administrasi dan membantu asesor melakukan penilaian awal secara konsisten.
+Dengan jumlah siswa lebih dari 1.000 orang, diperlukan sistem yang menyederhanakan administrasi dan membantu asesor melakukan penilaian awal secara konsisten.
 
-## 2. Proposed Solution
+## 2. Pendekatan Penyelesaian
 
-EduAssist menyediakan sistem terpusat yang memungkinkan siswa, operator, dan asesor menjalankan proses pengajuan bantuan pendidikan melalui satu aplikasi.
+EduAssist menyediakan sistem terpusat bagi siswa, operator, dan asesor. Sistem mengotomasi penilaian awal menggunakan metode penilaian berbobot (Weighted Scoring) berdasarkan kondisi ekonomi keluarga siswa.
 
-Sistem mengotomasi penilaian awal menggunakan metode weighted scoring berdasarkan kondisi ekonomi keluarga siswa.
+Hasil penilaian digunakan sebagai rekomendasi awal untuk menentukan prioritas survei rumah, bukan sebagai keputusan mutlak penerimaan bantuan.
 
-Hasil penilaian digunakan sebagai rekomendasi awal untuk membantu asesor menentukan prioritas survei rumah, bukan sebagai keputusan mutlak penerimaan bantuan.
+## 3. Fitur Utama
 
-## 3. Main Features
+- Autentikasi dan pembatasan hak akses berdasarkan peran.
+- Pengajuan bantuan pendidikan.
+- Pengunggahan dokumen pendukung ke penyimpanan privat.
+- Verifikasi dokumen.
+- Perbaikan dan pengiriman ulang pengajuan.
+- Pencegahan duplikasi pengajuan aktif.
+- Penilaian awal otomatis.
+- Pemeringkatan hasil penilaian siswa.
+- Pengelolaan hasil survei rumah.
+- Pencatatan keputusan akhir kelayakan.
+- Dasbor statistik dan pemantauan progres pengajuan.
+- Pencarian, penyaringan, dan paginasi data.
+- Penyediaan data sintetis melalui seeder.
 
-- Authentication and Role-Based Access Control.
-- Student assistance application.
-- Private supporting document upload.
-- Document verification.
-- Application revision and resubmission.
-- Duplicate active application prevention.
-- Automated eligibility scoring.
-- Student assessment ranking.
-- Home survey management.
-- Final eligibility decision.
-- Dashboard statistics.
-- Application progress tracking.
-- Search, filtering, and pagination.
-- Synthetic data seeding.
+## 4. Peran Pengguna
 
-## 4. User Roles
-
-| Role | Responsibility |
+| Peran | Tanggung jawab |
 |---|---|
-| Student | Membuat pengajuan, mengunggah dokumen, memperbaiki pengajuan, dan memantau status. |
-| Operator | Memeriksa data dan dokumen serta melakukan verifikasi atau meminta perbaikan. |
-| Assessor | Meninjau hasil penilaian, menentukan prioritas survei, dan mencatat keputusan akhir berdasarkan hasil survei. |
+| Siswa (Student) | Membuat pengajuan, mengunggah dokumen, memperbaiki pengajuan, dan memantau status. |
+| Operator | Memeriksa data dan dokumen, melakukan verifikasi atau meminta perbaikan. |
+| Asesor (Assessor) | Meninjau hasil penilaian, menentukan prioritas survei, dan mencatat keputusan akhir berdasarkan hasil survei. |
 
-## 5. Business Workflow
+## 5. Alur Proses Bisnis
 
-1. Siswa login ke aplikasi.
+1. Siswa masuk ke aplikasi.
 2. Siswa mengisi informasi ekonomi keluarga dan mengunggah SKTM.
 3. Operator memeriksa data dan dokumen pengajuan.
-4. Apabila dokumen belum sesuai, operator memberikan catatan perbaikan.
+4. Jika dokumen belum sesuai, operator memberikan catatan perbaikan.
 5. Siswa memperbaiki dan mengirim ulang pengajuan.
 6. Setelah dokumen diverifikasi, sistem menghitung skor secara otomatis.
 7. Sistem menghasilkan rekomendasi awal berdasarkan skor.
@@ -63,401 +60,345 @@ Hasil penilaian digunakan sebagai rekomendasi awal untuk membantu asesor menentu
 9. Asesor mencatat hasil survei dan keputusan akhir.
 10. Siswa dapat melihat status akhir pengajuannya.
 
-## 6. Assessment Method
+## 6. Metode Penilaian
 
-Sistem menggunakan metode Weighted Scoring dengan empat kriteria penilaian.
+Sistem menggunakan metode penilaian berbobot dengan empat kriteria berikut.
 
-| Criteria | Weight |
+| Kriteria | Bobot |
 |---|---:|
-| Parent Income | 40% |
-| Number of Dependents | 25% |
-| Parent Employment | 20% |
-| Housing Status | 15% |
-| Total | 100% |
+| Penghasilan orang tua | 40% |
+| Jumlah tanggungan | 25% |
+| Pekerjaan orang tua | 20% |
+| Status rumah | 15% |
+| **Total** | **100%** |
 
-Formula:
+Rumus:
 
-Total Score = (Income Score × 0.40) + (Dependents Score × 0.25) + (Employment Score × 0.20) + (Housing Score × 0.15)
+`Skor akhir = (Nilai penghasilan × 0,40) + (Nilai tanggungan × 0,25) + (Nilai pekerjaan × 0,20) + (Nilai status rumah × 0,15)`
 
-### Parent Income
+### Penghasilan Orang Tua
 
-| Monthly Income | Score |
+| Penghasilan bulanan | Nilai |
 |---|---:|
 | ≤ Rp1.000.000 | 100 |
-| > Rp1.000.000 – Rp2.000.000 | 80 |
-| > Rp2.000.000 – Rp3.000.000 | 60 |
-| > Rp3.000.000 – Rp4.000.000 | 40 |
+| > Rp1.000.000 sampai Rp2.000.000 | 80 |
+| > Rp2.000.000 sampai Rp3.000.000 | 60 |
+| > Rp3.000.000 sampai Rp4.000.000 | 40 |
 | > Rp4.000.000 | 20 |
 
-### Number of Dependents
+### Jumlah Tanggungan
 
-| Dependents | Score |
+| Jumlah tanggungan | Nilai |
 |---|---:|
 | 1 | 20 |
 | 2 | 40 |
 | 3 | 60 |
 | 4 | 80 |
-| 5 or more | 100 |
+| 5 atau lebih | 100 |
 
-### Parent Employment
+### Pekerjaan Orang Tua
 
-| Employment | Score |
+| Pekerjaan | Nilai |
 |---|---:|
-| Unemployed | 100 |
-| Irregular Worker | 80 |
-| Self-employed | 60 |
-| Permanent Employee | 40 |
+| Tidak bekerja | 100 |
+| Pekerja tidak tetap | 80 |
+| Wiraswasta | 60 |
+| Pekerja tetap | 40 |
 
-### Housing Status
+### Status Rumah
 
-| Housing | Score |
+| Status rumah | Nilai |
 |---|---:|
-| Shared Housing | 100 |
-| Rented Housing | 80 |
-| Owned Housing | 40 |
+| Menumpang | 100 |
+| Kontrak atau sewa | 80 |
+| Milik sendiri | 40 |
 
-### Recommendation Rules
+### Ketentuan Rekomendasi
 
-| Total Score | Recommendation |
+| Skor akhir | Rekomendasi |
 |---|---|
-| ≥ 70 | Recommended for home survey |
-| Below 70 | Requires further assessor review |
+| ≥ 70 | Direkomendasikan untuk survei rumah |
+| Di bawah 70 | Memerlukan tinjauan lebih lanjut oleh asesor |
 
-### Calculation Example
+### Contoh Perhitungan
 
-Seorang siswa memiliki kondisi ekonomi sebagai berikut:
+Seorang siswa memiliki penghasilan orang tua Rp1.000.000 per bulan, empat tanggungan, orang tua bekerja tidak tetap, dan rumah berstatus sewa.
 
-- Penghasilan orang tua: Rp1.000.000.
-- Jumlah tanggungan: 4 orang.
-- Pekerjaan orang tua: pekerja tidak tetap.
-- Status rumah: kontrak atau sewa.
+| Kriteria | Perhitungan | Skor berbobot |
+|---|---|---:|
+| Penghasilan | 100 × 0,40 | 40 |
+| Tanggungan | 80 × 0,25 | 20 |
+| Pekerjaan | 80 × 0,20 | 16 |
+| Status rumah | 80 × 0,15 | 12 |
+| **Total** | | **88** |
 
-Calculation:
+**Rekomendasi:** dilanjutkan ke tahap survei rumah.
 
-- Income: 100 × 0.40 = 40
-- Dependents: 80 × 0.25 = 20
-- Employment: 80 × 0.20 = 16
-- Housing: 80 × 0.15 = 12
+Bobot, kategori nilai, dan batas skor merupakan asumsi demonstrasi yang perlu divalidasi pihak sekolah sebelum digunakan dalam operasional sebenarnya.
 
-Total Score = 88
+## 7. Teknologi yang Digunakan
 
-Recommendation: Recommended for Home Survey.
-
-Bobot, kategori nilai, dan batas skor merupakan asumsi untuk kebutuhan demonstrasi. Parameter tersebut perlu divalidasi oleh pihak sekolah sebelum digunakan dalam operasional sebenarnya.
-
-## 7. Technology Stack
-
-| Technology | Purpose |
+| Teknologi | Kegunaan |
 |---|---|
-| PHP 8.2+ | Backend programming language |
-| Laravel 12 | Application framework |
-| MySQL | Relational database |
-| Laravel Breeze | Authentication |
-| Blade Template | Server-side rendering |
-| Bootstrap 5 | User interface |
-| Bootstrap Icons | Interface icons |
-| JavaScript | Client-side interaction |
-| Composer | PHP dependency management |
-| Vite | Frontend asset management |
-| Git | Version control |
+| PHP 8.2+ | Bahasa pemrograman sisi server |
+| Laravel 12 | Kerangka kerja aplikasi |
+| MySQL | Basis data relasional |
+| Laravel Breeze | Autentikasi |
+| Blade | Templat antarmuka sisi server |
+| Bootstrap 5 | Antarmuka pengguna |
+| Bootstrap Icons | Ikon antarmuka |
+| JavaScript | Interaksi sisi pengguna |
+| Composer | Pengelolaan dependensi PHP |
+| Vite | Pengelolaan aset antarmuka |
+| Git | Pengendalian versi kode |
 
-## 8. Application Architecture
+## 8. Arsitektur Aplikasi
 
-Aplikasi menggunakan pendekatan modular monolith berbasis MVC dengan pemisahan business logic pada Service Layer.
+Aplikasi menggunakan arsitektur monolit modular berbasis MVC dengan pemisahan logika bisnis pada lapisan layanan (Service Layer).
 
-Request Flow:
+Alur permintaan secara umum:
 
-Client → Route → Middleware → Form Request → Controller → Service / Eloquent Model → Database
+`Pengguna → Route → Middleware → Form Request → Controller → Service / Eloquent Model → Basis Data`
 
-### Project Structure
+### Struktur Direktori
 
-    app/
-    ├── Http/
-    │   ├── Controllers/
-    │   ├── Middleware/
-    │   └── Requests/
-    ├── Models/
-    └── Services/
-
-    database/
-    ├── migrations/
-    └── seeders/
-
-    resources/
-    └── views/
-        ├── applications/
-        ├── assessments/
-        ├── auth/
-        ├── components/
-        ├── layouts/
-        └── surveys/
-
-    public/
-    └── css/
-
-    routes/
-    ├── auth.php
-    └── web.php
-
-## 9. Technical Decisions
-
-### Laravel and Modular Monolith
-
-Laravel dipilih karena menyediakan authentication, routing, validation, ORM, migration, dan file storage dalam satu framework.
-
-Pendekatan monolith digunakan untuk mengurangi kompleksitas pengembangan dan deployment sesuai kebutuhan serta batas waktu take home test.
-
-### Service Layer
-
-Business logic penilaian dipisahkan ke AssessmentService agar tidak bercampur dengan controller serta lebih mudah dipelihara dan dikembangkan.
-
-### Relational Database
-
-MySQL digunakan karena data siswa, pengajuan, penilaian, dan survei memiliki hubungan yang terstruktur.
-
-Foreign key dan unique constraint digunakan untuk menjaga integritas hubungan data.
-
-### Role-Based Access Control
-
-Middleware digunakan untuk membatasi akses berdasarkan role pengguna.
-
-Pemeriksaan kepemilikan pengajuan juga diterapkan agar siswa tidak dapat mengakses pengajuan siswa lain.
-
-### Database Transaction
-
-Database transaction digunakan pada proses yang melibatkan beberapa perubahan data, seperti verifikasi, penilaian, dan penyimpanan hasil survei.
-
-Tujuannya adalah menjaga konsistensi data ketika terjadi kegagalan proses.
-
-### Duplicate Prevention
-
-Sistem membatasi satu pengajuan aktif untuk setiap siswa.
-
-Pessimistic locking menggunakan lockForUpdate diterapkan pada proses pembuatan pengajuan untuk mencegah race condition akibat request yang berjalan secara bersamaan melalui alur tersebut.
-
-### Private Document Storage
-
-Dokumen SKTM disimpan pada private local storage dan hanya dapat diakses melalui endpoint yang memiliki pemeriksaan authorization.
-
-### Pagination and Eager Loading
-
-Pagination digunakan untuk membatasi jumlah data yang ditampilkan dalam satu halaman.
-
-Eager loading digunakan untuk mengurangi potensi N+1 query ketika mengambil data relasi.
-
-### Reusable Blade Components
-
-Komponen Blade digunakan untuk mengurangi duplikasi kode antarmuka, seperti status badge, timeline pengajuan, dan form pengajuan.
-
-## 10. Database Design
-
-```mermaid
-erDiagram
-    USERS ||--o| STUDENTS : has
-    STUDENTS ||--o{ APPLICATIONS : submits
-    APPLICATIONS ||--o| ASSESSMENTS : receives
-    APPLICATIONS ||--o| SURVEYS : requires
-    USERS ||--o{ SURVEYS : conducts
-
-    USERS {
-        bigint id PK
-        string name
-        string email UK
-        string password
-        enum role
-    }
-
-    STUDENTS {
-        bigint id PK
-        bigint user_id FK
-        string nis UK
-        string class_name
-    }
-
-    APPLICATIONS {
-        bigint id PK
-        bigint student_id FK
-        bigint parent_income
-        int dependents
-        enum parent_job
-        enum house_status
-        string sktm_path
-        enum status
-        text revision_note
-    }
-
-    ASSESSMENTS {
-        bigint id PK
-        bigint application_id FK
-        json score_details
-        decimal total_score
-        enum recommendation
-        datetime assessed_at
-    }
-
-    SURVEYS {
-        bigint id PK
-        bigint application_id FK
-        bigint assessor_id FK
-        date survey_date
-        text notes
-        enum decision
-    }
+```text
+app/
+├── Http/
+│   ├── Controllers/
+│   ├── Middleware/
+│   └── Requests/
+├── Models/
+└── Services/
+database/
+├── migrations/
+└── seeders/
+resources/
+└── views/
+    ├── applications/
+    ├── assessments/
+    ├── auth/
+    ├── components/
+    ├── layouts/
+    └── surveys/
+public/
+└── css/
+routes/
+├── auth.php
+└── web.php
 ```
-Database terdiri dari lima tabel utama:
 
-| Table | Description |
+## 9. Keputusan Teknis dan Alasannya
+
+### Laravel dan Arsitektur Monolit
+
+Laravel menyediakan autentikasi, perutean, validasi, ORM, migrasi, dan penyimpanan berkas dalam satu kerangka kerja. Arsitektur monolit dipilih untuk mengurangi kompleksitas pengembangan dan pemasangan aplikasi sesuai batas waktu tugas.
+
+### Lapisan Layanan
+
+Logika penilaian dipisahkan ke `AssessmentService` agar tidak bercampur dengan controller serta lebih mudah dipelihara dan dikembangkan.
+
+### Basis Data Relasional
+
+MySQL dipilih karena data siswa, pengajuan, penilaian, dan survei memiliki hubungan terstruktur. Foreign key dan unique constraint digunakan untuk menjaga integritas hubungan data.
+
+### Pembatasan Hak Akses
+
+Middleware membatasi akses berdasarkan peran pengguna. Pemeriksaan kepemilikan pengajuan diterapkan agar siswa tidak dapat mengakses pengajuan siswa lain.
+
+### Transaksi Basis Data
+
+Transaksi digunakan pada verifikasi, penilaian, dan penyimpanan hasil survei untuk menjaga konsistensi data apabila terjadi kegagalan proses.
+
+### Pencegahan Duplikasi
+
+Setiap siswa dibatasi memiliki satu pengajuan aktif. Penguncian pesimistis melalui `lockForUpdate` diterapkan pada proses pembuatan pengajuan untuk mencegah kondisi persaingan (race condition) akibat permintaan bersamaan melalui alur tersebut.
+
+### Penyimpanan Dokumen Privat
+
+Dokumen SKTM disimpan pada penyimpanan lokal privat dan diakses melalui endpoint yang menerapkan pemeriksaan hak akses.
+
+### Paginasi dan Eager Loading
+
+Paginasi membatasi jumlah data per halaman. Eager loading mengurangi potensi kueri N+1 ketika mengambil data relasi.
+
+### Komponen Blade yang Dapat Digunakan Kembali
+
+Komponen Blade mengurangi duplikasi kode antarmuka, seperti penanda status, linimasa pengajuan, dan formulir pengajuan.
+
+## 10. Perancangan Basis Data
+
+### Diagram Relasi Entitas (ERD)
+
+![Diagram Relasi Entitas EduAssist](docs/screenshots/erd.png)
+
+Basis data terdiri dari lima tabel utama:
+
+| Tabel | Keterangan |
 |---|---|
-| users | Informasi akun dan role pengguna. |
-| students | Informasi profil siswa. |
-| applications | Informasi pengajuan bantuan pendidikan. |
-| assessments | Hasil perhitungan penilaian awal. |
-| surveys | Hasil survei rumah dan keputusan akhir. |
+| `users` | Informasi akun dan peran pengguna. |
+| `students` | Informasi profil siswa. |
+| `applications` | Informasi pengajuan bantuan pendidikan. |
+| `assessments` | Hasil perhitungan penilaian awal. |
+| `surveys` | Hasil survei rumah dan keputusan akhir. |
 
-Relationships:
+Hubungan antartabel:
 
-- User has zero or one Student.
-- Student has many Applications.
-- Application has zero or one Assessment.
-- Application has zero or one Survey.
-- Assessor has many Surveys.
+- Satu pengguna memiliki nol atau satu profil siswa.
+- Satu siswa dapat memiliki banyak pengajuan.
+- Satu pengajuan memiliki nol atau satu hasil penilaian.
+- Satu pengajuan memiliki nol atau satu hasil survei.
+- Satu asesor dapat menangani banyak survei.
 
-## 11. Business Assumptions
+## 11. Asumsi Proses Bisnis
 
-- Setiap siswa memiliki akun dan profil yang telah terdaftar.
+- Setiap siswa memiliki akun dan profil terdaftar.
 - Siswa hanya dapat memiliki satu pengajuan aktif dalam satu waktu.
-- Pengajuan dapat diperbaiki apabila operator memberikan status revision.
-- Dokumen SKTM merupakan persyaratan administrasi.
-- Dokumen diperiksa secara manual oleh operator.
-- Penilaian awal dilakukan setelah dokumen diverifikasi.
+- Pengajuan dapat diperbaiki ketika berstatus `revision`.
+- SKTM merupakan persyaratan administrasi dan diperiksa secara manual oleh operator.
+- Penilaian awal dilakukan setelah verifikasi dokumen.
 - Skor di bawah 70 tidak otomatis menyebabkan penolakan.
-- Asesor dapat memberikan rekomendasi survei setelah melakukan tinjauan tambahan.
-- Keputusan akhir ditentukan berdasarkan hasil survei, bukan hanya skor otomatis.
-- Seluruh data demonstrasi menggunakan data sintetis.
+- Asesor dapat memberikan rekomendasi survei setelah tinjauan tambahan.
+- Keputusan akhir didasarkan pada hasil survei, bukan hanya skor otomatis.
+- Seluruh data demonstrasi merupakan data sintetis.
 
-## 12. Installation Guide
+## 12. Panduan Instalasi
 
-### Prerequisites
+### Persyaratan Sistem
 
-- PHP 8.2 or higher.
+- PHP 8.2 atau lebih baru.
 - Composer.
-- MySQL or MariaDB.
-- Node.js 20 or higher.
+- MySQL atau MariaDB.
+- Node.js 20 atau lebih baru yang kompatibel dengan versi Vite proyek.
 - NPM.
 - Git.
 
-### Clone Repository
+### 1. Salin Repositori
 
-    git clone <repository-url>
-    cd eduassist
+```bash
+git clone <repository-url>
+cd eduassist
+```
 
-### Install Dependencies
+### 2. Pasang Dependensi
 
-    composer install
-    npm install
+```bash
+composer install
+npm install
+```
 
-### Environment Configuration
+### 3. Konfigurasi Lingkungan
 
-For Windows:
+Windows (Command Prompt):
 
-    copy .env.example .env
+```bat
+copy .env.example .env
+```
 
-For Linux or macOS:
+Linux atau macOS:
 
-    cp .env.example .env
+```bash
+cp .env.example .env
+```
 
-Generate application key:
+Buat kunci aplikasi:
 
-    php artisan key:generate
+```bash
+php artisan key:generate
+```
 
-Create a MySQL database named eduassist.
+Buat basis data MySQL bernama `eduassist`, kemudian sesuaikan konfigurasi `.env` dengan lingkungan lokal:
 
-Configure the database connection in the .env file:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=eduassist
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-    DB_CONNECTION=mysql
-    DB_HOST=127.0.0.1
-    DB_PORT=3306
-    DB_DATABASE=eduassist
-    DB_USERNAME=root
-    DB_PASSWORD=
+### 4. Jalankan Migrasi dan Seeder
 
-Adjust the database credentials according to the local environment.
+```bash
+php artisan migrate --seed
+```
 
-### Migration and Sample Data
+### 5. Kompilasi Aset Antarmuka
 
-    php artisan migrate --seed
+```bash
+npm run build
+```
 
-### Build Frontend Assets
+### 6. Jalankan Aplikasi
 
-    npm run build
+```bash
+php artisan serve
+```
 
-### Run Application
+Akses aplikasi melalui http://127.0.0.1:8000.
 
-    php artisan serve
+## 13. Akun Demonstrasi
 
-Access the application at:
-
-http://127.0.0.1:8000
-
-## 13. Demo Accounts
-
-| Role | Email | Password |
+| Peran | Email | Kata sandi |
 |---|---|---|
-| Student | student@example.com | password |
+| Siswa | student@example.com | password |
+| Siswa 1–10 | student1@example.com hingga student10@example.com | password |
 | Operator | operator@example.com | password |
-| Assessor | assessor@example.com | password |
+| Asesor | assessor@example.com | password |
 
-These credentials are intended for local demonstration only.
+Kredensial tersebut hanya untuk demonstrasi lokal. Akun siswa tambahan dapat dibuat melalui `php artisan db:seed --class=StudentSeeder` apabila belum tersedia.
 
-## 14. Sample Data
+## 14. Data Contoh
 
-The application provides seeders containing:
+Seeder menyediakan:
 
-- Three dedicated demonstration accounts.
-- 1,000 synthetic student profiles and accounts.
-- 1,000 synthetic assistance applications.
-- Automatically generated assessment results for a subset of applications.
-- Simulated supporting documents.
+- Tiga akun demonstrasi utama.
+- Sepuluh akun siswa tambahan untuk simulasi pengajuan.
+- 1.000 profil dan akun siswa sintetis melalui ApplicationSeeder.
+- 1.000 pengajuan bantuan sintetis melalui ApplicationSeeder.
+- Hasil penilaian otomatis untuk sebagian pengajuan.
+- Dokumen pendukung simulasi.
 
-No real student personal information is used in the sample dataset.
+Tidak ada informasi pribadi siswa sebenarnya yang digunakan dalam data contoh.
 
-## 15. Limitations
+## 15. Keterbatasan Solusi
 
-- Assessment weights and thresholds are illustrative and have not been validated by the school.
-- Document authenticity is not verified through external services.
-- Student accounts are provisioned through seeders for demonstration.
-- The application does not yet support assistance periods or academic years.
-- Application progress is based on the current status rather than a complete audit history.
-- Survey scheduling, notifications, and geographical mapping are not implemented.
-- Final decisions are recorded by the assessor without a separate school approval role.
-- The user interface requires internet access for CDN-based assets.
-- The application is designed as a functional prototype, not a production-ready system.
+- Bobot dan batas skor bersifat ilustratif dan belum divalidasi pihak sekolah.
+- Keaslian dokumen belum diverifikasi melalui layanan eksternal.
+- Akun siswa disediakan melalui seeder untuk demonstrasi.
+- Sistem belum mendukung periode bantuan atau tahun ajaran.
+- Progres pengajuan berdasarkan status terkini, bukan riwayat audit lengkap.
+- Penjadwalan survei, notifikasi, dan pemetaan geografis belum tersedia.
+- Keputusan akhir dicatat asesor tanpa peran persetujuan sekolah yang terpisah.
+- Antarmuka membutuhkan internet untuk aset berbasis CDN.
+- Aplikasi merupakan prototipe fungsional, belum siap untuk lingkungan produksi.
 
-## 16. Future Improvements
+## 16. Potensi Pengembangan
 
-- Configurable assessment criteria, weights, and thresholds.
-- Academic year and assistance period management.
-- Student account and master data management.
-- Excel import and export.
-- Detailed application audit logs.
-- Email and in-app notifications.
-- Separate school approval workflow.
-- Survey scheduling and location management.
-- Automated testing and CI/CD pipeline.
-- Production security hardening and deployment.
+- Pengaturan kriteria, bobot, dan batas skor secara dinamis.
+- Pengelolaan tahun ajaran dan periode bantuan.
+- Pengelolaan akun dan data induk siswa.
+- Impor dan ekspor Excel.
+- Riwayat audit pengajuan yang terperinci.
+- Notifikasi melalui email dan aplikasi.
+- Alur persetujuan pihak sekolah secara terpisah.
+- Penjadwalan survei dan pengelolaan lokasi.
+- Pengujian otomatis dan penerapan CI/CD.
+- Penguatan keamanan dan pemasangan pada lingkungan produksi.
 
-## 17. Conclusion
+## 17. Kesimpulan
 
-EduAssist provides a centralized solution for simplifying educational assistance administration and initial student assessment.
+EduAssist menyediakan solusi terpusat untuk menyederhanakan administrasi bantuan pendidikan dan penilaian awal siswa. Dengan menggabungkan pengelolaan data terstruktur, verifikasi dokumen, penilaian otomatis, dan keputusan manusia, aplikasi ini bertujuan meningkatkan efisiensi administrasi, mengurangi kesalahan penginputan, serta menghasilkan rekomendasi awal yang lebih konsisten.
 
-By combining structured data management, document verification, automated scoring, and human decision-making, the application aims to improve administrative efficiency, reduce input errors, and provide more consistent preliminary recommendations.
+Solusi ini mengutamakan kesederhanaan, kemudahan pemeliharaan, integritas data, dan kemudahan penggunaan sesuai ruang lingkup pengembangan.
 
-The solution prioritizes simplicity, maintainability, data integrity, and usability within the given development scope.
+## 18. Tampilan Aplikasi
 
-## Application Screenshots
+### Halaman Masuk
 
-### Login
-![Login](docs/screenshots/login.png)
+![Halaman Masuk](docs/screenshots/login.png)
 
-### Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
+### Dasbor
+
+![Dasbor](docs/screenshots/dashboard.png)
